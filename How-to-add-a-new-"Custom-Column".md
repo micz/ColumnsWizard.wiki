@@ -72,7 +72,7 @@ Add to the `miczColumnsWizard.CustCols` object the following methods.
         gDBView.addColumnHandler("COLNAMECol_cw", this.columnHandler_COLNAME);
     },
 
-Then you need to add a new `case` in the `switch(coltype)` you found in the `addCustomColumn` method.
+Then add a new `case` in the `switch(coltype)` in the `addCustomColumn` method.
 
     case "COLNAME":
         if(document.getElementById("COLNAMECol_cw"))break;
@@ -94,7 +94,7 @@ Then you need to add a new `case` in the `switch(coltype)` you found in the `add
 
 The `COLNAMECol_cw` attributes may be different depending on the new column's type.
 
-Finally you need to add a new `case` in the `switch(coltype)` you found in the `removeCustomColumn` method.
+Finally add a new `case` in the `switch(coltype)` in the `removeCustomColumn` method.
 
     case "COLNAME":
         let element = document.getElementById("COLNAMECol_cw");
@@ -103,7 +103,22 @@ Finally you need to add a new `case` in the `switch(coltype)` you found in the `
 
 
 ### mzcw-prefobserver.js
-_work in progress..._
+Add a new `case` in the `switch(name)` in the `miczColumnsWizard.CWListener` object constructor.
+
+    case "AddCOLNAME":
+        var ObserverService = Components.classes["@mozilla.org/observer-service;1"].getService(Components.interfaces.nsIObserverService);
+        if(branch.getBoolPref(name)){
+            //checbox checked
+            miczColumnsWizard.CustCols.addCustomColumn("COLNAME");
+            ObserverService.addObserver(miczColumnsWizard.CustCols.CreateDbObserver_COLNAME, "MsgCreateDBView", false);
+        }else{
+            //checbox not checked
+            miczColumnsWizard.CustCols.removeCustomColumn("COLNAME");
+            ObserverService.removeObserver(miczColumnsWizard.CustCols.CreateDbObserver_COLNAME, "MsgCreateDBView");
+        }
+    break;
+
+
 
 ### mzcw-overlay.js
 _work in progress..._
