@@ -1,5 +1,3 @@
-_**WORK IN PROGRESS....**_
-
 The word `COLNAME` is a placeholder for the new custom column internal name.
 
 To add a new custom column these files must be modified:
