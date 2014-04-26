@@ -72,6 +72,27 @@ Add to the `miczColumnsWizard.CustCols` object the following methods.
         gDBView.addColumnHandler("COLNAMECol_cw", this.columnHandler_COLNAME);
     },
 
+Then you need to add a new `case` in the `switch(coltype)` you found in the `addCustomColumn` method.
+
+    case "COLNAME":
+        if(document.getElementById("COLNAMECol_cw"))break;
+        let labelString = _bundleCW.GetStringFromName("ColumnsWizardCOLNAME.label");
+        let tooltipString = _bundleCW.GetStringFromName("ColumnsWizardCOLNAMEDesc.label");
+        let COLNAMECol_cw = document.createElement("treecol");
+        COLNAMECol_cw.setAttribute("id","ccCol_cw");
+        COLNAMECol_cw.setAttribute("persist","hidden ordinal width");
+        COLNAMECol_cw.setAttribute("hidden","true");
+        COLNAMECol_cw.setAttribute("flex","4");
+        COLNAMECol_cw.setAttribute("label",labelString);
+        COLNAMECol_cw.setAttribute("tooltiptext",tooltipString);
+        let COLNAMESplitter_cw = document.createElement("splitter");
+        COLNAMESplitter_cw.setAttribute("class","tree-splitter");
+        let element = document.getElementById("threadCols");
+        element.appendChild(COLNAMESplitter_cw);
+        element.appendChild(COLNAMECol_cw);
+    break;
+
+The `COLNAMECol_cw` attributes may be different depending on the new column's type.
 
 ### mzcw-prefobserver.js
 _work in progress..._
