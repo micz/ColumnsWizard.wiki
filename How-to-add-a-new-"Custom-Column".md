@@ -16,33 +16,33 @@ Under the `en-US` locale folder:
 ### mzcw-settings.xul
 Under
 
-`  <prefpane id="ColumnsWizard_PrefPane">`
-    `<preferences>`
+    <prefpane id="ColumnsWizard_PrefPane">
+      <preferences>
 
 Add a code snippet like this
 
-`      <preference id="ColumnsWizard.CustCols.AddCOLNAME"`
-        `name="extensions.ColumnsWizard.CustCols.AddCOLNAME"`
-        `type="bool" />`
+    <preference id="ColumnsWizard.CustCols.AddCOLNAME"
+        name="extensions.ColumnsWizard.CustCols.AddCOLNAME"
+        type="bool" />
 
 Then, under 
 
-`        <tabpanel id="custcols" orient="vertical">`
+    <tabpanel id="custcols" orient="vertical">
 
 just before the closing tag
 
-`</tabpanel>`
+    </tabpanel>
 
 Add a code snippet like this
 
-`          <checkbox id="ColumnsWizard.AddCOLNAME_checkbox" label="&ColumnsWizard.AddCOLNAME.label;"`
-            `preference="ColumnsWizard.CustCols.AddCOLNAME"/>`
+    <checkbox id="ColumnsWizard.AddCOLNAME_checkbox" label="&ColumnsWizard.AddCOLNAME.label;"
+        preference="ColumnsWizard.CustCols.AddCOLNAME"/>
 
 
 ### prefs.js
 Add a line like this one:
 
-`pref("extensions.ColumnsWizard.CustCols.AddCOLNAME", false);`
+    pref("extensions.ColumnsWizard.CustCols.AddCOLNAME", false);
 
 
 ### mzcw-customcolumns.js
@@ -57,14 +57,13 @@ _work in progress..._
 ### overlay.properties
 Append those lines at the end of the file
 
-`ColumnsWizardAddCOLNAME.label=<Write here the column header display name>`
-
-`ColumnsWizardAddCOLNAMEDesc.label=<Write here the column header tooltip>`
+    ColumnsWizardAddCOLNAME.label=<Write here the column header display name>
+    ColumnsWizardAddCOLNAMEDesc.label=<Write here the column header tooltip>
 
 ### settings.dtd
 Append this line at the end of the file
 
-`<!ENTITY ColumnsWizard.AddCOLNAME.label "<Column name>">`
+    <!ENTITY ColumnsWizard.AddCOLNAME.label "<Column name>">
 
 
 ### Utility
