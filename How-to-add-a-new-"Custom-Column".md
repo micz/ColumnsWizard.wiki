@@ -46,7 +46,32 @@ Add a line like this one:
 
 
 ### mzcw-customcolumns.js
-_work in progress..._
+Add to the `miczColumnsWizard.CustCols` object the following methods.
+
+    CreateDbObserver_COLNAME: {
+    // Components.interfaces.nsIObserver
+        observe: function(aMsgFolder, aTopic, aData)
+            {
+                miczColumnsWizard.CustCols.addCustomColumnHandler_COLNAME();
+            }
+    },
+
+    columnHandler_COLNAME: {
+        getCellText:      function(row, col) {
+            return <This method must return the field value>;
+        },
+        getSortStringForRow: function(hdr) {return <This method must return the field value used for sorting>;},
+        isString:            function() {return true;},
+        getCellProperties:   function(row, col, props){},
+        getRowProperties:    function(row, props){},
+        getImageSrc:         function(row, col) {return null;},
+        getSortLongForRow:   function(hdr) {return 0;}
+    },
+  
+    addCustomColumnHandler_COLNAME: function() {
+        gDBView.addColumnHandler("COLNAMECol_cw", this.columnHandler_COLNAME);
+    },
+
 
 ### mzcw-prefobserver.js
 _work in progress..._
