@@ -21,8 +21,8 @@ Under
 
 Add a code snippet like this
 
-`      <preference id="ColumnsWizard.CustCols.COLNAME"`
-        `name="extensions.ColumnsWizard.CustCols.COLNAME"`
+`      <preference id="ColumnsWizard.CustCols.AddCOLNAME"`
+        `name="extensions.ColumnsWizard.CustCols.AddCOLNAME"`
         `type="bool" />`
 
 Then, under 
@@ -35,14 +35,14 @@ just before the closing tag
 
 Add a code snippet like this
 
-`          <checkbox id="ColumnsWizard.COLNAME_checkbox" label="&ColumnsWizard.COLNAME.label;"`
-            `preference="ColumnsWizard.CustCols.COLNAME"/>`
+`          <checkbox id="ColumnsWizard.AddCOLNAME_checkbox" label="&ColumnsWizard.AddCOLNAME.label;"`
+            `preference="ColumnsWizard.CustCols.AddCOLNAME"/>`
 
 
 ### prefs.js
 Add a line like this one:
 
-`pref("extensions.ColumnsWizard.CustCols.COLNAME", false);`
+`pref("extensions.ColumnsWizard.CustCols.AddCOLNAME", false);`
 
 
 ### mzcw-customcolumns.js
@@ -56,14 +56,13 @@ _work in progress..._
 
 ### overlay.properties
 Append those lines at the end of the file
+`ColumnsWizardAddCOLNAME.label=<Write here the column header display name>`
 
-`ColumnsWizardCOLNAME.label=<Write here the column header display name>`
-
-`ColumnsWizardCOLNAMEDesc.label=<Write here the column header tooltip>`
+`ColumnsWizardAddCOLNAMEDesc.label=<Write here the column header tooltip>`
 
 ### settings.dtd
-_work in progress..._
-
+Append this line at the end of the file
+`<!ENTITY ColumnsWizard.AddCOLNAME.label "<Column name>">`
 
 
 ### Utility
