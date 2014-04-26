@@ -21,6 +21,20 @@ Add a code snippet like this:
         `name="extensions.ColumnsWizard.CustCols.COLNAME"`
         `type="bool" />`
 
+Then, under 
+
+`        <tabpanel id="custcols" orient="vertical">`
+
+just before the closing tag
+
+`</tabpanel>`
+
+Add a code snippet like this:
+
+`          <checkbox id="ColumnsWizard.COLNAME_checkbox" label="&ColumnsWizard.COLNAME.label;"`
+            `preference="ColumnsWizard.CustCols.COLNAME"/>`
+
+
 ### prefs.js
 Add a line like this one:
 
