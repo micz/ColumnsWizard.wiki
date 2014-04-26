@@ -121,7 +121,20 @@ Add a new `case` in the `switch(name)` in the `miczColumnsWizard.CWListener` obj
 
 
 ### mzcw-overlay.js
-_work in progress..._
+Add a new property to the `miczColumnsWizard` object.
+
+    AddCOLNAME: false,
+
+Then add this code snippet to the `miczColumnsWizard` `init` method.
+
+    if(this.AddCOLNAME){
+        //Add COLNAME custom column
+        miczColumnsWizard.CustCols.addCustomColumn("COLNAME");
+        var ObserverService = Components.classes["@mozilla.org/observer-service;1"].getService(Components.interfaces.nsIObserverService);
+        ObserverService.addObserver(miczColumnsWizard.CustCols.CreateDbObserver_COLNAME, "MsgCreateDBView", false);
+    }
+
+
 
 ### overlay.properties
 Append those lines at the end of the file
