@@ -56,12 +56,14 @@ _work in progress..._
 
 ### overlay.properties
 Append those lines at the end of the file
+
 `ColumnsWizardAddCOLNAME.label=<Write here the column header display name>`
 
 `ColumnsWizardAddCOLNAMEDesc.label=<Write here the column header tooltip>`
 
 ### settings.dtd
 Append this line at the end of the file
+
 `<!ENTITY ColumnsWizard.AddCOLNAME.label "<Column name>">`
 
 
