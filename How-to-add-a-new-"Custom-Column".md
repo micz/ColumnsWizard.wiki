@@ -19,7 +19,7 @@ Under
 `  <prefpane id="ColumnsWizard_PrefPane">`
     `<preferences>`
 
-Add a code snippet like this:
+Add a code snippet like this
 
 `      <preference id="ColumnsWizard.CustCols.COLNAME"`
         `name="extensions.ColumnsWizard.CustCols.COLNAME"`
@@ -33,7 +33,7 @@ just before the closing tag
 
 `</tabpanel>`
 
-Add a code snippet like this:
+Add a code snippet like this
 
 `          <checkbox id="ColumnsWizard.COLNAME_checkbox" label="&ColumnsWizard.COLNAME.label;"`
             `preference="ColumnsWizard.CustCols.COLNAME"/>`
@@ -55,7 +55,11 @@ _work in progress..._
 _work in progress..._
 
 ### overlay.properties
-_work in progress..._
+Append those lines at the end of the file
+
+`ColumnsWizardCOLNAME.label=<Write here the column header display name>`
+
+`ColumnsWizardCOLNAMEDesc.label=<Write here the column header tooltip>`
 
 ### settings.dtd
 _work in progress..._
