@@ -94,6 +94,14 @@ Then you need to add a new `case` in the `switch(coltype)` you found in the `add
 
 The `COLNAMECol_cw` attributes may be different depending on the new column's type.
 
+Finally you need to add a new `case` in the `switch(coltype)` you found in the `removeCustomColumn` method.
+
+    case "COLNAME":
+        let element = document.getElementById("COLNAMECol_cw");
+        if(element) element.parentNode.removeChild(element);
+    break;
+
+
 ### mzcw-prefobserver.js
 _work in progress..._
 
