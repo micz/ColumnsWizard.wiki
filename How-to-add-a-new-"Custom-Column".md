@@ -9,7 +9,7 @@ To add a new custom column these files must be modified:
 * `mzcw-prefobserver.js` to add the new prefs observer.
 * `mzcw-overlay.js` to initialize what is needed with the new column.
 
-Under the en-Us locale folder:
+Under the `en-US` locale folder:
 * `overlay.properties` to add the needed text strings.
 * `settings.dtd` to add the needed text strings.
 
