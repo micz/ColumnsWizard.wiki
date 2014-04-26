@@ -14,7 +14,9 @@ _work in progress..._
 
 ### prefs.js
 Add a line lithe this one:
+
 `pref("extensions.ColumnsWizard.CustCols.COLNAME", false);`
+
 Where `COLNAME` is the new custom column internal name.
 
 ### mzcw-customcolumns.js
