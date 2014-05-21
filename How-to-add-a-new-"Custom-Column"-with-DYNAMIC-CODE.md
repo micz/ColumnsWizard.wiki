@@ -6,7 +6,6 @@ To add a new custom column these files must be modified:
 * `mzcw-settings.xul` to add the new option in the addon settings.
 * `prefs.js` to add the new default setting.
 * `mzcw-customcolumns.js` to add the new handler functions.
-* `mzcw-prefobserver.js` to add the new prefs observer.
 * `mzcw-overlay.js` to initialize what is needed with the new column.
 
 Under the `en-US` locale folder:
@@ -46,17 +45,9 @@ Add a line like this one:
 
 
 ### mzcw-customcolumns.js
-Add to the `miczColumnsWizard.CustCols` object the following methods.
+Add to the `miczColumnsWizard.CustCols` object the following methods, **after the object literal**.
 
-    CreateDbObserver_COLNAME: {
-    // Components.interfaces.nsIObserver
-        observe: function(aMsgFolder, aTopic, aData)
-            {
-                miczColumnsWizard.CustCols.addCustomColumnHandler_COLNAME();
-            }
-    },
-
-    columnHandler_COLNAME: {
+    miczColumnsWizard.CustCols["columnHandler_COLNAME"]={
         getCellText:      function(row, col) {
             return <This method must return the field value>;
         },
@@ -66,59 +57,15 @@ Add to the `miczColumnsWizard.CustCols` object the following methods.
         getRowProperties:    function(row, props){},
         getImageSrc:         function(row, col) {return null;},
         getSortLongForRow:   function(hdr) {return 0;}
-    },
-  
-    addCustomColumnHandler_COLNAME: function() {
-        gDBView.addColumnHandler("COLNAMECol_cw", this.columnHandler_COLNAME);
-    },
+    };
 
-Then add a new `case` in the `switch(coltype)` in the `addCustomColumn` method.
-
-    case "COLNAME":
-        if(document.getElementById("COLNAMECol_cw"))break;
-        let labelString = _bundleCW.GetStringFromName("ColumnsWizardCOLNAME.label");
-        let tooltipString = _bundleCW.GetStringFromName("ColumnsWizardCOLNAMEDesc.label");
-        let COLNAMECol_cw = document.createElement("treecol");
-        COLNAMECol_cw.setAttribute("id","ccCol_cw");
-        COLNAMECol_cw.setAttribute("persist","hidden ordinal width");
-        COLNAMECol_cw.setAttribute("hidden","true");
-        COLNAMECol_cw.setAttribute("flex","4");
-        COLNAMECol_cw.setAttribute("label",labelString);
-        COLNAMECol_cw.setAttribute("tooltiptext",tooltipString);
-        let COLNAMESplitter_cw = document.createElement("splitter");
-        COLNAMESplitter_cw.setAttribute("class","tree-splitter");
-        let element = document.getElementById("threadCols");
-        element.appendChild(COLNAMESplitter_cw);
-        element.appendChild(COLNAMECol_cw);
-    break;
-
-The `COLNAMECol_cw` attributes may be different depending on the new column's type.
-
-Finally add a new `case` in the `switch(coltype)` in the `removeCustomColumn` method.
-
-    case "COLNAME":
-        let element = document.getElementById("COLNAMECol_cw");
-        if(element) element.parentNode.removeChild(element);
-    break;
-
-
-### mzcw-prefobserver.js
-Add a new `case` in the `switch(name)` in the `miczColumnsWizard.CWListener` object constructor.
-
-    case "AddCOLNAME":
-        var ObserverService = Components.classes["@mozilla.org/observer-service;1"].getService(Components.interfaces.nsIObserverService);
-        if(branch.getBoolPref(name)){
-            //checbox checked
-            miczColumnsWizard.CustCols.addCustomColumn("COLNAME");
-            ObserverService.addObserver(miczColumnsWizard.CustCols.CreateDbObserver_COLNAME, "MsgCreateDBView", false);
-        }else{
-            //checbox not checked
-            miczColumnsWizard.CustCols.removeCustomColumn("COLNAME");
-            ObserverService.removeObserver(miczColumnsWizard.CustCols.CreateDbObserver_COLNAME, "MsgCreateDBView");
-        }
-    break;
-
-
+    miczColumnsWizard.CustCols["CreateDbObserver_COLNAME"]={
+     // Components.interfaces.nsIObserver
+     observe: function(aMsgFolder, aTopic, aData)
+              {
+               miczColumnsWizard.CustCols.addCustomColumnHandler("COLNAME");
+              }
+     };  
 
 ### mzcw-overlay.js
 Add a new property to the `miczColumnsWizard` object.
