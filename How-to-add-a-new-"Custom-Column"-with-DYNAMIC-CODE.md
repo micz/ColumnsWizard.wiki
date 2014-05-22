@@ -6,7 +6,7 @@ To add a new custom column these files must be modified:
 * `mzcw-settings.xul` to add the new option in the addon settings.
 * `prefs.js` to add the new default setting.
 * `mzcw-customcolumns.js` to add the new handler functions.
-* `mzcw-overlay.js` to initialize what is needed with the new column.
+
 
 Under the `en-US` locale folder:
 * `overlay.properties` to add the needed text strings.
@@ -58,29 +58,6 @@ Add to the `miczColumnsWizard.CustCols` object the following methods, **after th
         getImageSrc:         function(row, col) {return null;},
         getSortLongForRow:   function(hdr) {return 0;}
     };
-
-    miczColumnsWizard.CustCols["CreateDbObserver_COLNAME"]={
-     // Components.interfaces.nsIObserver
-     observe: function(aMsgFolder, aTopic, aData)
-              {
-               miczColumnsWizard.CustCols.addCustomColumnHandler("COLNAME");
-              }
-     };  
-
-### mzcw-overlay.js
-Add a new property to the `miczColumnsWizard` object.
-
-    AddCOLNAME: false,
-
-Then add this code snippet to the `miczColumnsWizard` `init` method.
-
-    if(this.AddCOLNAME){
-        //Add COLNAME custom column
-        miczColumnsWizard.CustCols.addCustomColumn("COLNAME");
-        var ObserverService = Components.classes["@mozilla.org/observer-service;1"].getService(Components.interfaces.nsIObserverService);
-        ObserverService.addObserver(miczColumnsWizard.CustCols.CreateDbObserver_COLNAME, "MsgCreateDBView", false);
-    }
-
 
 
 ### overlay.properties
