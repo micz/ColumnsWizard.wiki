@@ -1,3 +1,5 @@
+**VALID UP TO ADDON VERSION 3.1**
+
 The word `COLNAME` is a placeholder for the new custom column internal name.
 
 To add a new custom column these files must be modified:
