@@ -5,6 +5,7 @@ The word `COLNAME` is a placeholder for the new custom column internal name.
 To add a new custom column these files must be modified:
 * `mzcw-settings.xul` to add the new option in the addon settings.
 * `prefs.js` to add the new default setting.
+* `mzcw-overlay.js` to add the new column definition.
 * `mzcw-customcolumns.js` to add the new handler functions.
 
 
@@ -42,6 +43,13 @@ Add a code snippet like this
 Add a line like this one:
 
     pref("extensions.ColumnsWizard.CustCols.AddCOLNAME", false);
+
+
+### mzcw-overlay.js
+Inside the `loadCustCols` function definition, add these two lines:
+
+    loadedCustColPref["COLNAME"] = prefs.getBoolPref("AddCOLNAME");
+    loadedCustColPref["COLNAME"].Def = "AddCOLNAME";
 
 
 ### mzcw-customcolumns.js
