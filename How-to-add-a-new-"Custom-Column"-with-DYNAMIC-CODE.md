@@ -1,4 +1,4 @@
-**WORK IN PROGRESS**
+**FOR ADDON VERSION 4.0+**
 
 The word `COLNAME` is a placeholder for the new custom column internal name.
 
