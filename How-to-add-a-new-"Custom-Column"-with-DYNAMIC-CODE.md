@@ -48,7 +48,8 @@ Add a line like this one:
 ### mzcw-overlay.js
 Inside the `loadCustCols` function definition, add these two lines:
 
-    loadedCustColPref["COLNAME"] = prefs.getBoolPref("AddCOLNAME");
+    loadedCustColPref["COLNAME"] = {};
+    loadedCustColPref["COLNAME"].Pref = prefs.getBoolPref("AddCOLNAME");
     loadedCustColPref["COLNAME"].Def = "AddCOLNAME";
     loadedCustColPref["COLNAME"].customDBHeader = false;
 
