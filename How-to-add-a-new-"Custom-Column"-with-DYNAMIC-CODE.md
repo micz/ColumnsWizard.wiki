@@ -50,7 +50,11 @@ Inside the `loadCustCols` function definition, add these two lines:
 
     loadedCustColPref["COLNAME"] = prefs.getBoolPref("AddCOLNAME");
     loadedCustColPref["COLNAME"].Def = "AddCOLNAME";
+    loadedCustColPref["COLNAME"].customDBHeader = false;
 
+If you need to make Thunderbird save a custom header, replace the last line by this one:
+
+    loadedCustColPref["COLNAME"].customDBHeader = "header_field_name";
 
 ### mzcw-customcolumns.js
 Add to the `miczColumnsWizard.CustCols` object the following methods, **after the object literal**.
