@@ -46,7 +46,7 @@ Add a line like this one:
 
 
 ### mzcw-overlay.js
-Inside the `loadCustCols` function definition, add these two lines:
+Inside the `loadCustCols` function definition, add these four lines:
 
     loadedCustColPref["COLNAME"] = {};
     loadedCustColPref["COLNAME"].Pref = prefs.getBoolPref("AddCOLNAME");
