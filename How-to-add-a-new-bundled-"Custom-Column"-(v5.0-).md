@@ -32,6 +32,7 @@ Add a new `case` under `switch(miczColumnsWizard_CustCols.CustColDefaultIndex[si
 		dcurrcol.isCustom=false;
 	break;
 
+Finally add `COLNAME` also to the `miczColumnsWizard_CustCols` array `CustColDefaultIndex`.
 
 ### overlay.properties
 Append those lines at the end of the file
