@@ -1,4 +1,6 @@
-**FOR ADDON VERSION 4.0+**
+**FOR ADDON VERSION 4.0**
+
+From version 5.0 new columns will be added directly from the addons settings panel.
 
 The word `COLNAME` is a placeholder for the new custom column internal name.
 
